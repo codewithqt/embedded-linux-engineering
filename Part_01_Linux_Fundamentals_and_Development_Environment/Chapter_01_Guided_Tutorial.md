@@ -29,6 +29,11 @@ Read the diagram from top to bottom as one possible I/O request. Not every libra
 
 ## 3. Three execution models through one example
 
+![Bare metal, RTOS and Linux](../Images/Part_01/ch01_beginner_execution_models.svg)
+
+*Compare responsibility for scheduling, services and timing.*
+
+
 ### Bare metal: the program organizes the work
 
 ```c
@@ -61,6 +66,11 @@ The gateway, logging service and update agent may run as separate processes. A t
 **Exercise:** Pick one architecture for a simple battery-powered LED controller and one for an Ethernet diagnostic gateway. Explain resource, timing and maintenance trade-offs rather than choosing by popularity.
 
 ## 4. Program, process and thread: a mental model
+
+![Program, process and threads](../Images/Part_01/ch01_beginner_process_threads.svg)
+
+*Threads share their process address space; different processes normally have separate address spaces.*
+
 
 A program is a stored set of instructions. A process is a running instance with resources and a virtual address space. A thread is an execution context; threads in a process normally share its memory.
 
@@ -173,6 +183,11 @@ Trace: shell starts process; C runtime calls main; identity functions obtain IDs
 
 ## 7. User mode and kernel mode
 
+![User mode and kernel mode](../Images/Part_01/ch01_beginner_user_kernel.svg)
+
+*A system call transfers control into the kernel and returns to user mode.*
+
+
 Applications ordinarily execute with restricted hardware privilege. On the AArch64 baseline this is EL0; Linux commonly executes at EL1 (configuration-dependent virtualization arrangements exist). A system call provides a controlled way to request kernel services.
 
 ```mermaid
@@ -190,6 +205,11 @@ Advanced bridge: on native AArch64 Linux, the syscall number is in x8, arguments
 
 ## 8. From power-on to application
 
+![Power-on to application](../Images/Part_01/ch01_beginner_boot_flow.svg)
+
+*Follow firmware, bootloader, kernel, root filesystem, init and application startup.*
+
+
 ```mermaid
 flowchart TD
  A[Power on and boot firmware] --> B[Bootloader]
@@ -204,6 +224,11 @@ Boot ROM starts platform-specific firmware; a bootloader such as U-Boot loads an
 BSP means board support package: board-specific integration across boot, kernel configuration, device descriptions and related artifacts, not a single mandatory runtime binary. Buildroot produces embedded system artifacts on the development host; it is not a target service. QEMU helps validate a virtual platform but does not qualify real-board electrical or timing behavior.
 
 ## 9. Guided automotive gateway design
+
+![Automotive gateway domains](../Images/Part_01/ch01_beginner_gateway_split.svg)
+
+*Separate diagnostic services from deadline-critical control and evaluate their interface.*
+
 
 Assume three illustrative requirements: receive Ethernet diagnostics, generate a periodic deadline-critical output, and orchestrate software updates.
 
