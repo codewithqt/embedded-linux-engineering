@@ -1,0 +1,3 @@
+# Chapter 03 — Beginner enhancement validation
+
+The original professional chapter was retrieved in full (453 lines) and its existing validation evidence is retained. That chapter reports an unprivileged native lab run on Debian 13 x86-64, Linux 6.18.64 and Bash 5.2.37. The newly authored beginner lab and SVG illustrations have not been executed, parsed by an XML validator or independently rendered in this turn. Expected results are instructional, not measured. The original access illustration is reconstructed, not verified byte-identical to the previous visual edition. Ubuntu 24.04, Linux 6.12 runtime, ARM64/QEMU, physical hardware and independent learner validation remain pending. The five-hour core allocation and P01 mapping are preserved.
