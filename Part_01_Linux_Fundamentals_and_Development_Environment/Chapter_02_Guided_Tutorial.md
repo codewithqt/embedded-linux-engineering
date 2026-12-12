@@ -5,6 +5,11 @@ Read this guide before the [professional chapter](Chapter_02.md). The original 1
 
 ## 1. Why learn the shell?
 
+![Terminal, shell, command and kernel](../Images/Part_01/ch02_beginner_shell_layers.svg)
+
+*Follow an interactive command from input to kernel services.*
+
+
 A gateway build fails. There are hundreds of log files and the IDE reports only failure. Instead of opening every file, we can ask Linux to locate logs, search for errors and summarize them. The shell lets us compose small tools into a repeatable investigation. It is not the kernel and is not the terminal. The terminal supplies input and output; Bash interprets commands; programs use kernel services.
 
 ```mermaid
@@ -50,6 +55,11 @@ Expected: two log files exist, each with a space in its name. The first contains
 
 ## 3. Filesystem hierarchy: a map before navigation
 
+![Linux filesystem hierarchy](../Images/Part_01/ch02_beginner_filesystem_tree.svg)
+
+*Locate common directories and understand the root of the tree.*
+
+
 Linux exposes a tree rooted at /. A mounted filesystem can appear inside this tree. A path is a name used to locate an object, not necessarily the object itself.
 
 | Directory | Typical purpose |
@@ -86,6 +96,11 @@ Try pwd, ls -la, cd logs, pwd, cd .. and pwd. An absolute path begins with /; a 
 
 ## 4. Files, inodes and links
 
+![Hard links and symbolic links](../Images/Part_01/ch02_beginner_links.svg)
+
+*Two hard links name the same inode; a symlink stores a pathname.*
+
+
 An inode represents filesystem object metadata and its data mapping; a directory entry associates a name with an object. A hard link is another name for the same inode on the same filesystem. A symbolic link is a separate object containing a pathname.
 
 ```bash
@@ -113,6 +128,11 @@ Deleting a name does not necessarily release storage immediately: other hard lin
 
 ## 5. What Bash does before a command runs
 
+![Quoting and argument boundaries](../Images/Part_01/ch02_beginner_quoting.svg)
+
+*See how quotes preserve a filename containing spaces.*
+
+
 Bash parses syntax and performs applicable expansions before launching a command. Unquoted parameter expansion can undergo word splitting and pathname expansion. Quotes protect argument boundaries; they are not normally passed as literal quote characters.
 
 ```bash
@@ -138,6 +158,15 @@ The quoted pattern is interpreted by find, not prematurely expanded by Bash. The
 
 ## 6. Input, output and errors
 
+![Standard input, output and error](../Images/Part_01/ch02_beginner_descriptors.svg)
+
+*Identify the three conventional descriptors and their independent destinations.*
+
+![Redirection order changes destinations](../Images/Part_01/ch02_beginner_redirection.svg)
+
+*Redirections are evaluated left to right.*
+
+
 Processes commonly start with descriptor 0 (standard input), 1 (standard output), and 2 (standard error). Descriptors are process-local handles. Redirection is applied by the shell before the command executes.
 
 ```bash
@@ -159,6 +188,11 @@ flowchart LR
 A pipe can block when empty or full; low CPU utilization does not rule out waiting. EOF occurs when all write-end references are closed.
 
 ## 7. Search and summarize: a progressive diagnostic workflow
+
+![Pipeline: recurring build errors](../Images/Part_01/ch02_beginner_pipeline.svg)
+
+*Trace log selection, sorting and counting using the tutorial fixture.*
+
 
 ```bash
 grep -n 'ERROR' 'logs/board A.log'
