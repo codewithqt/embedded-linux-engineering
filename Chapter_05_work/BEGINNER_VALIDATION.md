@@ -1,0 +1,3 @@
+# Chapter 05 beginner enhancement validation
+
+Original 409-line chapter retrieved and its embedded integrated Bash lab extracted. Historical source reports Debian 13 x86-64, GCC 14.2.0, Git 2.47.3 and binutils 2.44 tests; both native builds passed strict warnings, UBSan, output comparison, symbol checks and patch tree equivalence. Binary hashes differed. Historical standalone transcript not recovered. New tutorial and ten SVG illustrations authored; original workflow image reconstructed, not verified byte-identical. No new execution, XML parser, Mermaid renderer or independent learner testing performed in this turn. Ubuntu setup, GDB, ARM64/QEMU and physical hardware validation remain outstanding. Five-hour allocation and P01/P02 mapping retained.
